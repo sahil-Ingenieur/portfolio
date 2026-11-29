@@ -2,9 +2,8 @@ import { Link, NavLink } from 'react-router-dom'
 
 const links = [
   { to: '/', label: 'Home' },
-  { to: '/projects', label: 'Projects' },
   { to: '/experience', label: 'Experience' },
-  { to: '/contact', label: 'Contact' },
+  { to: '/projects', label: 'Projects' },
 ]
 
 export default function Nav() {

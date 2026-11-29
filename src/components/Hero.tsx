@@ -1,5 +1,3 @@
-import { Link } from 'react-router-dom'
-
 export default function Hero() {
   return (
     <section className="hero" aria-labelledby="hero-title">
@@ -14,30 +12,32 @@ export default function Hero() {
       </h1>
 
       <p className="hero__lead">
-        Front-end engineering for financial services, with 9+ years
-        across React, design systems, and complex customer experiences.
+        I build and ship web applications across financial services
+        and retail, with a focus on React, TypeScript, and complex
+        customer experiences.
       </p>
 
       <p className="hero__context">
-        End-client experience with RBC and TD Securities.
-        Consulting experience includes Publicis Sapient.
+        From financial research tools to checkout flows, I take
+        ownership, work through unfamiliar problems, and follow
+        through on delivery.
       </p>
 
       <div className="action-row">
         <a
-          href="#selected-work"
+          href="#selected-experience"
           className="button button--primary"
         >
-          Explore my work
+          Explore my experience
           <span aria-hidden="true">↓</span>
         </a>
 
-        <Link
-          to="/contact"
+        <a
+          href="mailto:sahilms091@gmail.com"
           className="button button--secondary"
         >
           Get in touch
-        </Link>
+        </a>
       </div>
     </section>
   )

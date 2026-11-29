@@ -1,3 +1,5 @@
+const email = 'sahilms091@gmail.com'
+
 const socialLinks = [
   {
     label: 'LinkedIn',
@@ -9,23 +11,38 @@ const socialLinks = [
   },
 ]
 
+const linkClass =
+  'inline-flex min-h-11 items-center rounded-sm transition-colors hover:text-[var(--color-accent)] hover:underline hover:underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-accent)] motion-reduce:transition-none'
+
 export default function Footer() {
   return (
     <footer className="border-t border-[var(--color-border)] bg-[var(--color-bg)]">
-      <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 py-5 text-sm text-[var(--color-muted)] sm:px-6">
+      <div className="mx-auto flex max-w-5xl flex-col items-start gap-3 px-4 py-5 text-sm text-[var(--color-muted)] sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:gap-6">
         <span>
-          © {new Date().getFullYear()} Sahil
+          © {new Date().getFullYear()} Sahil · Ingenieur
         </span>
 
-        <nav aria-label="Social links">
+        <nav
+          aria-label="Contact and professional links"
+          className="min-w-0 max-w-full"
+        >
           <ul className="flex flex-wrap items-center gap-x-5 gap-y-1">
+            <li className="min-w-0 max-w-full">
+              <a
+                href={`mailto:${email}`}
+                className={`${linkClass} max-w-full break-all`}
+              >
+                {email}
+              </a>
+            </li>
+
             {socialLinks.map((link) => (
               <li key={link.label}>
                 <a
                   href={link.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-11 items-center rounded-sm transition-colors hover:text-[var(--color-accent)] hover:underline hover:underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-accent)] motion-reduce:transition-none"
+                  className={linkClass}
                 >
                   {link.label}
                   <span className="sr-only">
