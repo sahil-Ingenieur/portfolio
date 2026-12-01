@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 
 const demoUrl =
-  'https://living-poke-ggc949grk-ingeneur.vercel.app/'
+  'https://living-poke-dex.vercel.app/'
 const sourceUrl = 'https://github.com/sahil-Ingenieur/Living-pokeDex'
 
 const decisions = [
