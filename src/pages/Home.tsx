@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import Hero from '../components/Hero'
 import '../styles/home.css'
@@ -33,17 +32,42 @@ const selectedExperience = [
   },
 ]
 
-const stack = [
-  'React',
-  'TypeScript',
-  'TanStack Query',
-  'TanStack Table',
-  'Recharts',
+const independentProjects = [
+  {
+    id: 'portfolio-dashboard',
+    eyebrow: 'Financial interfaces',
+    title: 'Portfolio Dashboard',
+    description:
+      'A clear view of portfolio value, performance, and individual holdings, with searchable data, responsive layouts, and loading/error recovery.',
+    stack: ['React', 'TypeScript', 'TanStack Query', 'Recharts'],
+    href: '/projects/portfolio-dashboard/case-study',
+  },
+  {
+    id: 'shoji-ui',
+    eyebrow: 'Design systems',
+    title: 'Shoji UI',
+    description:
+      'A pre-release design system that turns a Zod schema into a validated form and a form into a themed page.',
+    stack: ['React', 'TypeScript', 'Carbon', 'Zod', 'Storybook'],
+    href: '/projects/shoji-ui/case-study',
+  },
+  {
+    id: 'living-pokedex',
+    eyebrow: 'Interactive interfaces',
+    title: 'Living Pokédex',
+    description:
+      'An animated Pokédex built on PokéAPI, with themed detail views, sprite modes, and motion-aware interactions.',
+    stack: [
+      'React',
+      'TypeScript',
+      'TanStack Query',
+      'Framer Motion',
+    ],
+    href: '/projects/living-pokedex/case-study',
+  },
 ]
 
 export default function Home() {
-  const [imageFailed, setImageFailed] = useState(false)
-
   return (
     <>
       <Hero />
@@ -118,93 +142,54 @@ export default function Home() {
           </h2>
 
           <span className="home-section-meta">
-            Independent project / 01
+            Independent work
           </span>
         </div>
 
-        <article
-          className="home-project"
-          aria-labelledby="portfolio-dashboard-title"
-        >
-          <div className="home-project__content">
-            <p className="home-project__eyebrow">
-              Financial interfaces
-            </p>
-
-            <h3
-              id="portfolio-dashboard-title"
-              className="home-project__title"
-            >
-              Portfolio Dashboard
-            </h3>
-
-            <p className="home-project__description">
-              A clear view of portfolio value, performance, and
-              individual holdings. Built with searchable data,
-              responsive layouts, and loading/error recovery.
-            </p>
-
-            <ul
-              aria-label="Technologies used"
-              className="home-project__stack"
-            >
-              {stack.map((technology) => (
-                <li
-                  key={technology}
-                  className="home-project__technology"
-                >
-                  {technology}
-                </li>
-              ))}
-            </ul>
-
-            <div className="home-project__actions">
+        <ul className="home-projects">
+          {independentProjects.map((project) => (
+            <li key={project.id} className="home-projects__item">
               <Link
-                to="/projects/portfolio-dashboard/case-study"
-                className="button button--primary"
+                to={project.href}
+                className="home-projects__link"
               >
-                Read case study
-                <span aria-hidden="true">→</span>
+                <span className="home-projects__eyebrow">
+                  {project.eyebrow}
+                </span>
+
+                <span className="home-projects__title">
+                  {project.title}
+                </span>
+
+                <span className="home-projects__description">
+                  {project.description}
+                </span>
+
+                <span className="home-projects__stack">
+                  {project.stack.map((technology) => (
+                    <span
+                      key={technology}
+                      className="home-projects__technology"
+                    >
+                      {technology}
+                    </span>
+                  ))}
+                </span>
+
+                <span className="home-projects__footer">
+                  <span className="home-projects__cta">
+                    Read case study
+                    <span aria-hidden="true">→</span>
+                  </span>
+
+                  <span className="home-projects__label">
+                    Independent project
+                  </span>
+                </span>
               </Link>
-
-              <Link
-                to="/projects/portfolio-dashboard"
-                className="button button--secondary"
-              >
-                View demo
-                <span aria-hidden="true">→</span>
-              </Link>
-            </div>
-
-            <p className="home-project__note">
-              Independent demonstration · Fictional portfolio data
-            </p>
-          </div>
-
-          <Link
-            to="/projects/portfolio-dashboard/case-study"
-            aria-label="Read the Portfolio Dashboard case study"
-            className="home-project__preview"
-          >
-            {imageFailed ? (
-              <p className="home-project__fallback">
-                Preview unavailable. Read the case study to explore
-                the project.
-              </p>
-            ) : (
-              <img
-                src="/images/portfolio-dashboard.png"
-                alt="Portfolio dashboard with valuation cards, a performance chart, and a holdings table."
-                width={1600}
-                height={1000}
-                loading="lazy"
-                decoding="async"
-                onError={() => setImageFailed(true)}
-                className="home-project__image"
-              />
-            )}
-          </Link>
-        </article>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <section

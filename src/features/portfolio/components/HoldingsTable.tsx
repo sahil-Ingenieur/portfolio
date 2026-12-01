@@ -155,12 +155,12 @@ export default function HoldingsTable({ holdings }: Props) {
                 {group.headers.map((header) => {
                   const sorted = header.column.getIsSorted()
 
-                  const isNumeric = [
-                    'quantity',
-                    'price',
-                    'marketValue',
-                    'dayChange',
-                  ].includes(header.column.id)
+                  // const isNumeric = [
+                  //   'quantity',
+                  //   'price',
+                  //   'marketValue',
+                  //   'dayChange',
+                  // ].includes(header.column.id)
 
                   return (
                     <th
